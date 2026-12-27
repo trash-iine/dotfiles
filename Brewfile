@@ -20,7 +20,7 @@ brew "jq"
 brew "neovim"
 brew "ripgrep"    # telescope live_grep
 brew "fd"         # telescope find_files
-brew "tree-sitter" # nvim-treesitter's main branch builds parsers with the CLI
+brew "tree-sitter-cli" # nvim-treesitter's main branch builds parsers with it; "tree-sitter" is only the library
 brew "fzf"        # telescope-fzf-native and the fish key bindings
 
 # command line tools wired up in .config/fish/conf.d/

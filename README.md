@@ -177,9 +177,11 @@ npm ships with node, so it needs no separate install.
 
 mise has to be activated by your shell. `.config/fish/conf.d/10-tools.fish`
 takes care of fish; bash stays the non-interactive shell on WSL2, so
-`install.sh` adds the line there as well:
+`install.sh` adds it there as well. brew goes first, because `~/.profile` reads
+`~/.bashrc` before its own `brew shellenv` line and mise would not be found:
 
 ```bash
+echo "eval \"\$($(brew --prefix)/bin/brew shellenv)\"" >> ~/.bashrc
 echo 'eval "$(mise activate bash)"' >> ~/.bashrc
 ```
 
@@ -214,7 +216,7 @@ dependencies:
 
 * `ripgrep` — Telescope's `live_grep`
 * `fd` — Telescope's `find_files`
-* `tree-sitter` (the CLI) — required by nvim-treesitter's `main` branch to build parsers
+* `tree-sitter-cli` — required by nvim-treesitter's `main` branch to build parsers (the `tree-sitter` formula is only the library)
 * a C compiler and `make` — `telescope-fzf-native` builds from source (covered by the base toolchain above)
 
 `git` is needed too, for the lazy.nvim bootstrap and for mason.
@@ -316,7 +318,7 @@ with a regular file and break the link. With the directory linked, the rename
 happens inside the repository and the change shows up in `git status` straight
 away.
 
-`bootstrap.sh` also moves `~/.gitconfig` aside if it is a real file, because git
+`bootstrap.sh` also moves `~/.gitconfig` aside, symlink or not, because git
 reads it after `~/.config/git/config` and it would otherwise override everything
 this repository sets.
 

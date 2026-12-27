@@ -142,8 +142,9 @@ sync_dotfiles() {
 	done
 
 	# git reads ~/.gitconfig after ~/.config/git/config, so leaving it in place
-	# would silently override everything the repository sets.
-	if [ -f "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ]; then
+	# would silently override everything the repository sets. That goes for a
+	# symlink too, such as one left behind by another dotfiles repository.
+	if [ -e "$HOME/.gitconfig" ] || [ -L "$HOME/.gitconfig" ]; then
 		backup "$HOME/.gitconfig"
 	fi
 }

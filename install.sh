@@ -73,8 +73,15 @@ cargo install cargo-update
 echo "############# mise / node install #############"
 
 # mise comes from the Brewfile; fish activates it in conf.d/10-tools.fish, and
-# bash needs the line below because it stays the non-interactive shell on WSL2.
-grep -q "mise activate bash" ~/.bashrc 2>/dev/null || echo 'eval "$(mise activate bash)"' >> ~/.bashrc
+# bash needs the lines below because it stays the non-interactive shell on WSL2.
+# Ubuntu's ~/.profile reads ~/.bashrc before it gets to the brew shellenv line
+# added above, so brew has to be put on PATH here too or mise is not found.
+if ! grep -q "mise activate bash" ~/.bashrc 2>/dev/null; then
+	cat >> ~/.bashrc <<-EOF
+	eval "\$($BREW_PREFIX/bin/brew shellenv)"
+	eval "\$(mise activate bash)"
+	EOF
+fi
 mise use -g node@lts
 mise use -g npm:pnpm
 
